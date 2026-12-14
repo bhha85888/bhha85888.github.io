@@ -255,7 +255,7 @@ input.code{width:120px;height:48px;text-align:center;font:inherit;font-size:22px
 (function(){
 /* Turbo Rush online adapter: player accounts + realtime rooms on Supabase, exposed through the same
    claude.use('room' | 'user' | 'db') interface the game uses inside Claude. */
-var SB_URL='__SB_URL__',SB_KEY='__SB_KEY__';
+var SB_URL='https://oohytthbhuxvvrmjxlzl.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9vaHl0dGhiaHV4dnZybWp4bHpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxNTI3OTQsImV4cCI6MjA5NTcyODc5NH0.g1tAPmBxzMulnhsVzNRFsxbntw4BXkpv6wWLuy3DnsE';
 var $=function(id){return document.getElementById(id)};
 var LS={get:function(k){try{return localStorage.getItem('trgh_'+k)}catch(e){return null}},set:function(k,v){try{if(v==null)localStorage.removeItem('trgh_'+k);else localStorage.setItem('trgh_'+k,v)}catch(e){}}};
 if(!window.supabase||SB_URL.indexOf('__')===0){window.__trAcct={ready:Promise.resolve(null)};var hide=function(){var e=$('acct');if(e)e.hidden=true};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hide);else hide();return}
