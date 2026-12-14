@@ -59,7 +59,8 @@ export class Match {
     const loop = (now) => { if (this.done) return; this.raf = requestAnimationFrame(loop); this.tick(now); };
     this.raf = requestAnimationFrame(loop);
     // เครื่องเจ้าของห้องยังต้องคำนวณต่อแม้สลับแอปไปแป๊บหนึ่ง
-    this.bg = setInterval(() => { if (document.hidden && this.role === 'host') this.tick(performance.now(), true); }, 250);
+    // เจ้าของห้องต้องเดินเกมต่อ แม้เบราว์เซอร์หยุดวาดภาพชั่วคราว
+    this.bg = setInterval(() => { if (this.role === 'host' && (document.hidden || performance.now() - this.last > 240)) this.tick(performance.now(), true); }, 250);
     this.banner(this.cfg.mode === 'shootout' ? 'ดวลจุดโทษ' : `${esc(t[0].name)} <small>พบ</small> ${esc(t[1].name)}`, 2200);
   }
 
@@ -82,7 +83,7 @@ export class Match {
   }
 
   tick(now, hidden = false) {
-    const dt = Math.min(hidden ? .3 : .1, (now - this.last) / 1000);
+    const dt = Math.max(0, Math.min(hidden ? .3 : .1, (now - this.last) / 1000));
     this.last = now;
     const [jx, jy] = this.controls.stick();
     const [mx, mz] = this.view.toWorld(jx, jy);

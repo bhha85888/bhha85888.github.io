@@ -242,8 +242,11 @@ async function enterRoom(code, opts) {
     const cap = [0, 1].map((i) => list.find((m) => m.side === i));
     if (fixture && !(cap[0] && cap[1])) return;
     const rival = rivalTeam();
+    const teams = [cap[0]?.team || rival, cap[1]?.team || rival];
+    // ชื่อย่อซ้ำกันจะดูแถบสกอร์ไม่ออก
+    if (teams[0].code === teams[1].code) teams[1] = { ...teams[1], code: teams[1].code.slice(0, 3) + '2' };
     const cfg = {
-      ...s, teams: [cap[0]?.team || rival, cap[1]?.team || rival], code,
+      ...s, teams, code,
       cup: comp ? comp.kind === 'cup' : true, mode: s.mode || 'match',
       humans: list.map((m) => ({ id: m.peer, side: m.side })),
     };
