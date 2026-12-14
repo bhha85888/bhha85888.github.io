@@ -1,2 +1,5 @@
-# bhha85888.github.io
-Turbo Rush - 3D racing game
+# Turbo Rush
+
+เกมรถแข่ง 3D บนเว็บ เล่นได้ทั้งมือถือ ไอแพด และคอม — แข่งออนไลน์กับเพื่อนได้
+
+เล่นได้ที่ **https://bhha85888.github.io/turbo-rush/**
